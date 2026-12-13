@@ -1,0 +1,25 @@
+name: vet_external_tools_before_install
+title: Vet External Tools Before Installing
+description: Verify that an external skill, tool or CLI the user brings actually exists, what it requires and what it risks, before installing any of it.
+category: Learning and customization
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:1d92bbda
+  - message:c5ab8754
+  - message:63b6df74
+  - message:0a74fb1b
+  - message:50e2cbea
+  - message:4d15a552
+  - ~/AGENTS.md
+  measurement:
+    proxy_metric_id: external_tool_vetting_before_install_rate
+    success_criterion: In the next 30 days every episode where the user brings an external skill, tool or CLI list verifies existence, conditions, execution risk, author defaults and fit before installing, separates risky items for explicit approval, deletes and never re-proposes rejected items, proves each install with a harmless real run, and prices alternatives instead of pushing a subscription when a feature is blocked. A window with no such episode is inconclusive rather than a failure.
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-12-13 the user brought two external tool lists in one day (message:1d92bbda and message:0a74fb1b) and delegated both wholesale (message:c5ab8754 and message:50e2cbea). Each round needed the same non-obvious method: verify existence and conditions first, read the skill contents and catch author defaults that would contaminate behavior, separate the item that failed the execution risk check for explicit approval (message:4d15a552), delete the rejected skill at once (message:63b6df74), prove installs with real runs, and when a login succeeded but the needed tool was absent for lack of a subscription tier, price a pay as you go workaround instead of pushing the subscription. A skill search for external skill and tool vetting found no covering skill, only custom_connector_setup for connecting services. The method currently lives only in same-day context and an AGENTS.md lesson, so a later session under blanket delegation could install blindly. This skill preserves the method as a reusable check. Other signals were rejected: the repeated_handoff_suppression candidates are scheduler policy out of scope, terminal tool failures carry call ids without skill-addressable error text, cron runs in the window succeeded, 9 active learned skills stay below the consolidation threshold, and the shopping amendment reviewed revision matches its base.'
+  review_after: 2027-01-12T10:02:12.710135+00:00
+  reviewed_at: 2026-12-13T10:02:12.710135+00:00
+  run_id: sirun_ae87c09e99714874aea33b56953daaf2
