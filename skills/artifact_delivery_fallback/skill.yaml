@@ -1,0 +1,23 @@
+name: artifact_delivery_fallback
+title: Artifact Delivery Fallback
+description: Deliver the content as a file when an artifact or space card will not open on the user's phone.
+category: Creation
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - msg 572bcaa9
+  - msg 8951ae98
+  - msg 97ffb214
+  - msg 036f4ac2
+  - msg 2824127c
+  measurement:
+    proxy_metric_id: artifact_fallback_after_two_attempts_rate
+    success_criterion: When the user reports an artifact or space card will not open on the phone, the agent makes at most two fix attempts and then delivers the content as a file, with no third fix attempt and no further user report that the content is still unseen. A window with no such report is inconclusive rather than a failure.
+    window_days: 30
+  rationale: 'On 2026-11-24 the user reported the Musk thesis artifact (build bee8404a-0d1d-4ca4-993d-5fc1eaed9acf) would not open on the phone in msgs 572bcaa9, 8951ae98 and 97ffb214, escalated in msg 036f4ac2, and only received the content when a file was delivered directly in msg 2824127c after two font fixes failed. The same file-first pattern resolved the 2026-11-16 Camry image loading failure recorded in the alignment synthesis. A skill search for artifact card, phone rendering and file delivery fallback returned no covering skill, and reading the two nearest managed skills confirmed the gap: infographic_as_single_image governs the first delivery format and music_video_quality_checks governs render and upload size checks. The other in-window signals were rejected: the 71 terminal failures carry call ids without error text, the five repeated_handoff_suppression hypotheses are scheduler policy out of scope for managed skills, and the quant desk rule change was already applied in session, so none of them supports a second proposal.'
+  needs_review: false
+  review_after: 2026-12-24T10:00:39.123094+00:00
+  reviewed_at: 2026-11-24T10:00:39.123094+00:00
+  run_id: sirun_01d01488904c45cea5d8bc82dc094697
