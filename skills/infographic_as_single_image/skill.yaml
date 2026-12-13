@@ -1,0 +1,23 @@
+name: infographic_as_single_image
+title: Infographic as a Single Image
+description: Deliver a requested infographic as one readable image with a ranked visual instead of a table or text summary.
+category: Creation
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - msg a280a818
+  - msg 6769fb07
+  - msg a2c76b68
+  - msg bc660dbd
+  - msg 40a71b83
+  measurement:
+    proxy_metric_id: infographic_first_delivery_image_rate
+    success_criterion: Infographic requests in the window are delivered as one readable image on the first attempt with no user correction about the deliverable format, and any window with no infographic request is inconclusive rather than a failure.
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-11-02 the user asked for a video infographic (msg a280a818) and first received a widget-style table (msgs 6769fb07 and a2c76b68), then corrected the format (msg bc660dbd), after which a single image with podium, bars and reversal was remade and inspected (msg 40a71b83). A skill search for infographic and visual presentation skills found no existing skill covering this deliverable choice, so the fix is a narrow new skill that makes one image the default first delivery and requires a legibility and ranking check before delivery. Other in-window signals were rejected: the long terminal-failure list carried call ids without error text, suppressed handoffs are scheduler policy out of scope for skills, and the Amazon JP block is a known external block with a phone fallback.'
+  review_after: 2026-12-02T10:11:37.332698+00:00
+  reviewed_at: 2026-11-02T10:11:37.332698+00:00
+  run_id: sirun_72c28c7014c04eef8ca338a03b3562bf
