@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>머스크 휴머노이드·섹스로봇 가설 — 사실 검증 딥다이브</title>
+<!-- 외부 리소스 요청 없음: 시스템 폰트만 사용하므로 어떤 네트워크에서도 본문이 즉시 표시된다 -->
+<style>
+  :root{
+    --bg:#f6f6f3; --surface:#ffffff; --surface2:#efefea; --ink:#191c1f; --muted:#5b6066;
+    --line:#dcdcd2; --accent:#0e5a56; --accent-soft:#e2efed;
+    --ok:#22713f; --ok-bg:#e6f2e9; --no:#b02e24; --no-bg:#f9e8e5; --un:#8a5d0d; --un-bg:#f7eeda;
+    --chip:#ecece6;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    --serif:"Apple Myungjo","Noto Serif CJK KR","Nanum Myeongjo",serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121416; --surface:#1b1e21; --surface2:#22262a; --ink:#e9ebec; --muted:#a3a9ae;
+      --line:#33383d; --accent:#5fc4bc; --accent-soft:#173936;
+      --ok:#7cc793; --ok-bg:#17301f; --no:#f0927f; --no-bg:#3a1e1a; --un:#e0b45c; --un-bg:#372b12;
+      --chip:#26292d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+  button,[role="button"],select,summary{min-height:2rem}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px 72px}
+  a{color:var(--accent);text-underline-offset:2px;word-break:break-all}
+  h1,h2,h3{font-family:var(--serif);line-height:1.3}
+  /* ---------- header ---------- */
+  header{padding:44px 0 8px}
+  .dateline{font-size:13px;color:var(--muted);letter-spacing:.02em;margin:0 0 14px}
+  h1{font-size:clamp(27px,5.4vw,40px);font-weight:900;margin:0 0 14px}
+  .lede{font-size:17px;color:var(--ink);margin:0 0 6px;max-width:44em}
+  .lede b{color:var(--no)}
+  .thesis-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:22px 0 8px}
+  .thesis-box h2{font-size:15px;font-family:var(--sans);font-weight:700;margin:0 0 8px;color:var(--muted)}
+  .thesis-box p{margin:0;font-size:15.5px}
+  .verdict-banner{margin:18px 0 0;background:var(--no-bg);border:1px solid var(--no);border-radius:10px;padding:16px 20px}
+  .verdict-banner .big{font-weight:900;font-size:18px;color:var(--no);margin:0 0 4px}
+  .verdict-banner p{margin:0;font-size:15px}
+  /* ---------- badges ---------- */
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap;vertical-align:2px}
+  .b-ok{background:var(--ok-bg);color:var(--ok)}
+  .b-no{background:var(--no-bg);color:var(--no)}
+  .b-un{background:var(--un-bg);color:var(--un)}
+  /* ---------- filter ---------- */
+  .filterbar{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;z-index:5}
+  .filterbar .row{display:flex;gap:8px;flex-wrap:wrap}
+  .fbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+    padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;font-family:inherit}
+  .fbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){.fbtn[aria-pressed="true"]{color:#0c2422}}
+  .fcount{font-size:13px;color:var(--muted);margin:8px 2px 0}
+  /* ---------- claim cards ---------- */
+  .claims{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 10px}
+  @media (max-width:640px){.claims{grid-template-columns:1fr}}
+  .claim{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .claim h3{font-size:16.5px;margin:0 0 6px;font-family:var(--sans);font-weight:700}
+  .claim p{margin:0;font-size:14.5px;color:var(--muted)}
+  .claim .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .claim .q{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+  .claim[hidden]{display:none}
+  /* ---------- sections ---------- */
+  section{margin-top:52px}
+  section > h2{font-size:clamp(21px,4vw,27px);font-weight:900;margin:0 0 4px;padding-top:26px;border-top:2px solid var(--ink)}
+  section .sub{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+  h3.blk{font-size:17px;font-weight:700;font-family:var(--sans);margin:26px 0 8px}
+  p{margin:0 0 12px}
+  ul{margin:0 0 14px;padding-left:20px}
+  li{margin-bottom:7px}
+  .quote{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15px}
+  .quote p{margin:0}
+  .quote .who{font-size:13px;color:var(--muted);margin-top:6px}
+  .note{background:var(--surface2);border-radius:8px;padding:12px 16px;font-size:14.5px;margin:14px 0}
+  .note b:first-child{color:var(--accent)}
+  .src{font-size:13px;color:var(--muted);margin-top:10px}
+  .src a{font-size:13px}
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  @media (max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat .num{font-size:24px;font-weight:900;font-family:var(--serif);line-height:1.15}
+  .stat .lab{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+  /* ---------- chart ---------- */
+  .chartcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0}
+  .chartcard h3{font-family:var(--sans);font-size:15.5px;margin:0 0 4px}
+  .chartcard .cap{font-size:13px;color:var(--muted);margin:0 0 12px}
+  .chartcard svg{width:100%;height:auto;display:block}
+  .chartcard text{font-family:var(--sans)}
+  /* ---------- table ---------- */
+  .tblwrap{overflow:visible;margin:16px 0}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14.5px}
+  th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:var(--surface2);font-size:13px;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tk{font-weight:700;white-space:nowrap}
+  @media (max-width:640px){
+    table,thead,tbody,tr,td{display:block}
+    thead{display:none}
+    tr{border-bottom:1px solid var(--line);padding:8px 0}
+    tr:last-child{border-bottom:none}
+    td{border-bottom:none;padding:5px 14px}
+    td.num{text-align:left}
+    td::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+    td.tk::before{display:none}
+  }
+  /* ---------- timeline ---------- */
+  .tl{border-left:2px solid var(--line);margin:18px 0 6px 6px;padding-left:22px}
+  .tl .ev{position:relative;margin-bottom:18px}
+  .tl .ev::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2.5px solid var(--accent)}
+  .tl .ev.hot::before{border-color:var(--no);background:var(--no)}
+  .tl .d{font-weight:900;font-size:14px}
+  .tl p{margin:2px 0 0;font-size:14.5px;color:var(--ink)}
+  .tl p span{color:var(--muted)}
+  /* ---------- footer ---------- */
+  footer{margin-top:60px;border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--muted)}
+  footer h2{font-size:15px;font-family:var(--sans);color:var(--ink)}
+  .openq{background:var(--un-bg);border-radius:10px;padding:16px 20px;margin:16px 0}
+  .openq h3{font-family:var(--sans);font-size:15px;margin:0 0 8px;color:var(--un)}
+  .openq ul{margin-bottom:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="dateline">딥 리서치 브리핑 · 조사일 2026년 11월 24일 (KST) · 출처는 각 항목에 표기</p>
+  <h1>머스크의 휴머노이드는<br />정말 섹스 산업을 향하는가</h1>
+  <p class="lede">바퀴 달린 로봇이 더 싸고 안정적인데 왜 굳이 이족보행 인간형인가. 그 답이 성적 욕구 해소용 로봇이고, 뉴럴링크가 그 감각을 완성하며, 코로나가 인구 축소의 수단이었다는 가설을 주장했다. 각 주장을 원출처로 하나씩 대조했다.</p>
+  <p class="lede">결론부터: 부품은 일부 실재하지만, <b>“옵티머스 + 뉴럴링크 = 섹스 산업”이라는 인과 사슬을 뒷받침하는 증거는 없고</b>, 머스크·테슬라·뉴럴링크의 공식 목적과 정면으로 어긋난다.</p>
+
+  <div class="thesis-box">
+    <h2>검증한 가설 (원 주장 요약)</h2>
+    <p>① 옵티머스를 이족보행·섬세한 손으로 만드는 궁극적 이유는 섹스 로봇이며 머스크가 공언했다. ② 뉴럴링크는 섹스 산업에 필요한 감각(촉·시·미·청각) 시뮬레이션을 위한 것이다. ③ 로봇이 인력을 대체하면 인간 생식은 부담이 되므로 섹스 로봇이 “도움”으로 포장될 것이다. ④ 코로나는 인구 축(軸)을 내리려는 움직임이었다. ⑤ 머스크는 자녀가 열 명 가까이 된다. ⑥ 젠슨 황의 스캔들도 “섹슈얼 이벤트”로서 이 가설을 뒷받침한다. → 이 흐름에서 초기 투자처를 찾는다. <b>추가 주장(후속 지시):</b> ⑦ 가상화폐 역시 로봇 매춘 사업의 결제 시스템으로 가장 이상적이다.</p>
+  </div>
+
+  <div class="verdict-banner">
+    <p class="big">종합 판정 — 인과 사슬은 반박됨, 개별 부품은 일부 확인됨</p>
+    <p>휴머노이드 로봇이 실제로 만들어지고 있고, 섹스 로봇이라는 작은 시장이 존재하며, 머스크의 자녀가 많고 출산율 하락을 경고한다는 것은 사실이다. 그러나 이들을 “섹스 산업을 위한 설계”로 잇는 연결고리는 확인되지 않았다. 이 사슬에 베팅하는 투자는 근거 기반 테마 투자가 아니라 투기다.</p>
+  </div>
+</header>
+
+<div class="filterbar">
+  <div class="row" role="group" aria-label="판정 필터">
+    <button class="fbtn" data-f="all" aria-pressed="true">전체 9건</button>
+    <button class="fbtn" data-f="ok" aria-pressed="false">확인됨</button>
+    <button class="fbtn" data-f="no" aria-pressed="false">반박됨</button>
+    <button class="fbtn" data-f="un" aria-pressed="false">미확인·추측</button>
+  </div>
+  <p class="fcount" id="fcount">주장 9건을 모두 표시 중</p>
+</div>
+
+<div class="claims" id="claims">
+  <article class="claim" data-v="no">
+    <div class="top"><span class="q">Q1 · 옵티머스</span><span class="badge b-no">반박됨</span></div>
+    <h3>옵티머스는 섹스 로봇용으로 만든다</h3>
+    <p>공식 목적은 반복·지루·위험한 노동 대체와 가사·노인 돌봄. 섹스 관련 발언은 2022년 TED의 농담성 추측 한 번뿐이며 제품·가격·일정이 없다. 아래 1절.</p>
+  </article>
+  <article class="claim" data-v="no">
+    <div class="top"><span class="q">Q2 · 뉴럴링크</span><span class="badge b-no">반박됨</span></div>
+    <h3>뉴럴링크는 성적 감각 시뮬레이션용이다</h3>
+    <p>공식 미션은 마비·시각장애인의 자율성 회복. 성적 쾌감 목표를 밝힌 머스크·뉴럴링크 발언은 찾지 못했다. “쾌감 중추” 서사는 2020년 섹스테크 평론가들의 외삽이다. 아래 2절.</p>
+  </article>
+  <article class="claim" data-v="un">
+    <div class="top"><span class="q">Q3 · 섹스 로봇 시장</span><span class="badge b-un">규모는 추정</span></div>
+    <h3>섹스 로봇 시장은 실재하고 큰 폭으로 큰다</h3>
+    <p>2025년 약 3.85억 달러의 틈새 시장이라는 자릿수는 확인되나, 2032년 15.9억 달러 전망은 조사기관 추정으로 정밀도는 미확인. 상장 순수 플레이는 Realbotix 하나뿐. 아래 3절.</p>
+  </article>
+  <article class="claim" data-v="ok">
+    <div class="top"><span class="q">Q4 · 휴머노이드 시장</span><span class="badge b-ok">확인됨</span></div>
+    <h3>휴머노이드에는 상장 투자처가 있다</h3>
+    <p>2026년 11월 23일 기준 Agility(AGLT), Unitree(688836), UBTECH(9880), Rainbow Robotics(277810), Dobot(2432) 등이 상장. 시장은 아직 작고 전망치는 기관마다 크게 갈린다. 아래 4절.</p>
+  </article>
+  <article class="claim" data-v="ok">
+    <div class="top"><span class="q">Q5 · 머스크 자녀</span><span class="badge b-ok">확인됨</span></div>
+    <h3>머스크 자녀는 “열 명 가까이”다</h3>
+    <p>실제로는 그보다 많다. 공개 확인된 자녀는 14명(생존 13명), 네 명의 여성 사이에서. “열 명 가까이”는 과소평가다. 아래 5절.</p>
+  </article>
+  <article class="claim" data-v="no">
+    <div class="top"><span class="q">Q6 · 코로나</span><span class="badge b-no">반박됨</span></div>
+    <h3>코로나는 인구 축소를 위한 움직임이었다</h3>
+    <p>WHO SAGO(2025년 6월)는 동물 기원설을 지지하는 증거가 가장 많다고 평가했고, 미국 정보기관 전원이 생물무기설을 부정한다. 의도적 인구 축소의 증거는 없다. 아래 6절.</p>
+  </article>
+  <article class="claim" data-v="un">
+    <div class="top"><span class="q">Q7 · 투자</span><span class="badge b-un">투기성 높음</span></div>
+    <h3>이 가설로 초기 투자처를 잡을 수 있다</h3>
+    <p>종목 자체는 실재하나, 섹스 테제로 TSLA나 XBOT를 사는 것은 근거 없는 투기. 방어 가능한 테마는 범용 휴머노이드와 동반 로봇 틈새시장 각각을 자체 근거로 보는 것이다. 아래 7절.</p>
+  </article>
+  <article class="claim" data-v="no">
+    <div class="top"><span class="q">Q8 · 젠슨 황</span><span class="badge b-no">가설 뒷받침 안 됨</span></div>
+    <h3>젠슨 황 스캔들이 가설을 뒷받침한다</h3>
+    <p>불륜 인정·사임·복귀는 엔비디아 공식 발표와 Reuters 보도로 확인되나, 이는 지배구조·국가안보 스캔들이고 섹스 로봇과 어떤 연결도 없다. 상대는 실제 사람이었고 기술적 대안을 찾았다는 정황도 없다. 아래 8절.</p>
+  </article>
+  <article class="claim" data-v="un">
+    <div class="top"><span class="q">Q9 · 가상화폐 결제 (추가 조사)</span><span class="badge b-un">사용은 확인 · 연결은 추측</span></div>
+    <h3>가상화폐가 로봇 매춘 사업의 이상적 결제 시스템이다</h3>
+    <p>성인 산업에서 코인 결제가 실제로 쓰이는 것은 사실이다(Pornhub의 Verge·USDC 등). 그러나 실제 비중은 약 1%에 그쳤고, 섹스 로봇 하드웨어 결제에 코인이 쓰인다는 자료는 없으며, 머스크가 이런 결제 구조를 의도했다는 증거도 없다. 아래 9절.</p>
+  </article>
+</div>
+
+<!-- ================= 1 ================= -->
+<section id="s1">
+  <h2>1. 옵티머스 — 공식 목적은 노동 대체, 섹스 발언은 농담 한 번</h2>
+  <p class="sub">Q1 판정: 섹스 산업 프로젝트라는 주장은 <span class="badge b-no">반박됨</span> · 힘줄 구동 손의 존재 자체는 <span class="badge b-ok">확인됨</span></p>
+
+  <p>테슬라 봇(옵티머스)은 2021년 8월 19일 AI Day에서 공개됐고, 첫 실물 프로토타입은 2022년 9월 30일 AI Day 2에서 나왔다. 머스크가 밝힌 용도는 일관되게 노동이다.</p>
+  <div class="quote">
+    <p>“테슬라 봇은 우선 반복적이고 지루하고 위험한 작업에서 사람을 대체하는 위치다. 그러나 비전은 요리, 잔디 깎기, 노인 돌봄처럼 수백만 가정에 봉사하는 것이다.”</p>
+    <p class="who">— 일론 머스크 (AI Day 전 에세이를 요약한 Not a Tesla App 보도)</p>
+  </div>
+  <div class="quote">
+    <p>“인간 사회는 두 팔과 열 손가락을 가진 이족보행 인간형의 상호작용을 기반으로 한다. 로봇이 환경에 적응해 인간이 하는 일을 하려면, 인간과 대략 같은 크기·형태·능력을 갖춰야 한다.”</p>
+    <p class="who">— 머스크, 인간형 형태를 택한 이유 (왜 바퀴가 아닌가에 대한 공식 답)</p>
+  </div>
+  <p>즉 “왜 바퀴가 아닌가”에 대한 테슬라의 답은 성적 기능이 아니라 <b>인간용으로 지어진 세계(계단, 도구, 선반)에 맞추기 위해서</b>다. 목표 가격은 “아마 2만 달러 미만”(이후 2만~3만 달러로 언급)이었고, 2026년 10월부터 프리몬트에서 초기 생산이 시작돼 사내 사용이 먼저이며 일반 판매는 2027년 말 목표라는 2차 보도가 있다. 2026년 11월 현재 일반인에게는 팔지 않는다. 수치는 보도마다 다르다.</p>
+
+  <h3 class="blk">섬세한 손 — 힘줄 구동은 사실, 목적은 범용 조작</h3>
+  <ul>
+    <li>3세대 손: 손당 22 자유도(인간 손은 약 27), 힘줄(텐던) 구동, 액추에이터 약 25개를 팔뚝으로 옮기고 손가락당 케이블 3개, 위치 정확도 약 0.08mm로 보도됨.</li>
+    <li>이 손으로 바늘에 실 꿰기, 신발끈 묶기, 달걀 쥐기, 빨래 개기가 가능하다고 소개됐다. 머스크는 손이 옵티머스 공학 난이도의 약 60%라고 말했다.</li>
+    <li>설계 근거로 제시된 것은 말단 무게, 정밀도, 제조 가능성이다. 손 설계를 성과 연결한 출처는 없다. 정밀한 손이 원리상 이중 용도일 수는 있으나, 그것이 설계 목적이라는 증거는 아니다.</li>
+    <li><b>주의:</b> 테슬라는 완전한 공식 스펙시트를 공개한 적이 없다. 22 자유도·힘줄 수치는 특허와 2차 보도 기반이라 “보도된 값”으로 취급해야 한다.</li>
+  </ul>
+
+  <h3 class="blk">머스크가 섹스 로봇을 “공언”했나</h3>
+  <p>확인되는 것은 한 번뿐이다. 2022년 4월 TED 인터뷰에서 크리스 앤더슨의 질문에 머스크는 로봇과의 연애·성관계가 “아마 불가피할 것(probably inevitable)”이라며 “인터넷에 약속했으니” 캣걸을 만들 수 있다고 말했다(“We could make a robot catgirl”). Futurism이 보도하고 UMA Technology가 검증한 이 발언은 질문에 답한 장난스러운 추측이지, 테슬라의 제품 발표가 아니다. 제품명도, 가격도, 일정도, 성인용 로봇 프로그램도 없다.</p>
+  <p>테슬라 공시, 실적 발표, 제품 발표 어디에서도 옵티머스 섹스 로봇 프로그램은 확인되지 않는다. “로봇 아내가 2023년 9월 3,144달러에 출시된다”는 바이럴 글과 머스크가 여성 로봇에 입 맞추는 이미지는 사실이 아닌 것으로 판명된 가짜다.</p>
+  <div class="note"><b>바퀴 vs 이족보행:</b> 사용자의 공학적 직관 자체는 근거가 있다. 바퀴 베이스는 평평한 바닥에서 더 싸고 안정적이며 에너지 효율이 높아 창고용 AMR이 바퀴를 쓴다. 이족보행은 그럼에도 인간 환경이 인간 형태에 보상을 주기 때문에 추진되는 것이며, 어느 쪽이 이길지는 아직 정해지지 않은 설계 트레이드오프다.</div>
+  <p class="src">출처: <a href="https://www.notateslaapp.com/news/915/musk-reveals-more-details-about-optimus-robot-working-prototype-coming-this-year">Not a Tesla App</a> · <a href="http://umatechnology.org/elon-musk-really-said-he-could-make-a-robot-catgirl-but-it-wasnt-a-tesla-product-announcement/">UMA Technology</a> · <a href="https://old.thefinancialexpress.com.bd/public/print/elon-musk-faces-skeptics-as-tesla-gets-ready-to-unveil-optimus-robot-1663676988">Financial Express (Reuters)</a> · <a href="https://en.wikipedia.org/wiki/Humanoid_hand">Wikipedia — Humanoid hand</a> · <a href="https://www.evshift.com/534354/tesla-optimus-production-hit-two-walls-robot-hands-it-cannot-build-workers-it-cannot-train/">EVShift</a></p>
+</section>
+
+<!-- ================= 2 ================= -->
+<section id="s2">
+  <h2>2. 뉴럴링크 — 미션은 마비·시각 회복, 성적 감각은 로드맵에 없다</h2>
+  <p class="sub">Q2 판정: 섹스 산업용이라는 주장은 <span class="badge b-no">반박됨</span> (공식 목적과 불일치, 근거 발언 없음)</p>
+
+  <p>뉴럴링크(2016년 공동 창업)의 공식 미션은 “미충족 의료 수요를 가진 개인의 자율성을 회복하는 범용 뇌 인터페이스”다. 가까운 목표는 사지마비 환자가 생각으로 컴퓨터·휴대기기를 조작하는 것(텔레파시, N1 임플란트 — 전극 1,024개·실 64개, R1 수술 로봇)이고, 다음은 언어(VOICE 연구)와 시각(블라인드사이트 — 시각 피질 자극, 2024년 9월 FDA 혁신 의료기기 지정)이다. 머스크가 2017년부터 말해 온 장기 구도는 인간–AI 공생(“뉴럴 레이스”)으로, AI에 뒤처지지 않기 위한 실존적 논거이지 성적 논거가 아니다.</p>
+  <div class="stats">
+    <div class="stat"><div class="num">2024년 1월</div><div class="lab">첫 인간 이식 (놀런드 아르보, PRIME 연구)</div></div>
+    <div class="stat"><div class="num">21명</div><div class="lab">전 세계 등록 참가자 (뉴럴링크, 2026년 1월 발표)</div></div>
+    <div class="stat"><div class="num">11.32 bit/s</div><div class="lab">커서 제어 기록 (2026년 10월 회사 업데이트)</div></div>
+    <div class="stat"><div class="num">미승인</div><div class="lab">FDA 판매 승인 없음 — 연구용 기기 단계</div></div>
+  </div>
+  <p>PRIME 연구(NCT06429735)는 초기 타당성 임상시험으로 미국 추정 등록 15명, 캐나다·영국·UAE에 자매 연구가 있다. 뉴럴링크는 중대한 기기 관련 이상 반응이 없었다고 밝혔다. 블라인드사이트는 2026년 11월 현재 인간 이식이 확인되지 않았고 등록된 임상시험도 없으며, 머스크가 11월 20일 “규제 승인만 기다리는 중”이라고 한 것은 검증되지 않은 경영진 발언이다.</p>
+
+  <h3 class="blk">“쾌감 중추 자극” 서사는 어디서 왔나</h3>
+  <p>뉴럴링크의 양방향 자극 자체는 원리상 실재한다(블라인드사이트가 시각 피질을 자극한다). 그러나 성적 감각, 모의 촉감·미각·청각, 쾌감을 제품 목표로 제시한 머스크·뉴럴링크 발언은 찾지 못했다. “주문형 오르가슴 / 쾌감 중추 자극” 이야기는 2020년 8월 Future of Sex 등 섹스테크 평론가들이 뇌 영역 자극이라는 일반적 가능성에서 외삽한 것으로, 뉴럴링크 발표가 아니다. 미각·청각 회복 역시 공식 로드맵에서 확인되지 않는다(청각은 2차 요약에서 먼 치료 목표로만 언급).</p>
+  <p class="src">출처: <a href="https://www.neurapod.com/blog/neuralink-prime-study">Neurapod — PRIME 연구</a> · <a href="https://www.insidedeeptech.com/neuralink-n1-implant-r1-robot-clinical-trials-full-guide/">InsideDeepTech 임상 가이드</a> · <a href="https://elonfacts.org/companies/neuralink">ElonFacts — Neuralink</a> · <a href="https://futureofsex.net/augmentation/elon-musks-brain-chip-will-make-you-hot-by-tapping-sexual-pleasure-centres/">Future of Sex (평론 — 뉴럴링크 출처 아님)</a></p>
+</section>
+
+<!-- ================= 3 ================= -->
+<section id="s3">
+  <h2>3. 섹스 로봇 시장 — 실재하지만 연 매출 4억 달러 미만의 틈새</h2>
+  <p class="sub">Q3 판정: 시장의 존재와 자릿수는 <span class="badge b-ok">확인됨</span> · 전망치의 정밀도는 <span class="badge b-un">미확인</span></p>
+
+  <div class="chartcard">
+    <h3>섹스 로봇 시장 규모 — PW Consulting 추정</h3>
+    <p class="cap">단위: 백만 달러. 2032년 값은 전망치이며 조사기관 추정의 정밀도는 검증되지 않았다.</p>
+    <svg viewBox="0 0 640 240" role="img" aria-label="섹스 로봇 시장 2025년 385.4백만 달러, 2032년 전망 1590백만 달러 막대그래프">
+      <line x1="70" y1="190" x2="610" y2="190" stroke="var(--line)" stroke-width="1.5"/>
+      <line x1="70" y1="140" x2="610" y2="140" stroke="var(--line)" stroke-width="0.7" stroke-dasharray="3 4"/>
+      <line x1="70" y1="90" x2="610" y2="90" stroke="var(--line)" stroke-width="0.7" stroke-dasharray="3 4"/>
+      <text x="62" y="194" text-anchor="end" font-size="12" fill="var(--muted)">0</text>
+      <text x="62" y="144" text-anchor="end" font-size="12" fill="var(--muted)">800</text>
+      <text x="62" y="94" text-anchor="end" font-size="12" fill="var(--muted)">1,600</text>
+      <rect x="150" y="152" width="110" height="38" fill="var(--accent)"/>
+      <rect x="400" y="31" width="110" height="159" fill="var(--accent)" opacity="0.45"/>
+      <text x="205" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">$385m</text>
+      <text x="455" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">$1.59bn (전망)</text>
+      <text x="205" y="212" text-anchor="middle" font-size="13" fill="var(--muted)">2025</text>
+      <text x="455" y="212" text-anchor="middle" font-size="13" fill="var(--muted)">2032 · CAGR 22.45%</text>
+    </svg>
+    <p class="cap">북미 비중 약 35.5%. 다른 기관은 AI 섹스돌을 2025년 5.4억~5.56억 달러로 잡는다 — 정의가 달라 수치가 갈린다.</p>
+  </div>
+
+  <ul>
+    <li><b>주요 업체:</b> Abyss Creations / RealDoll(1996년부터, Harmony AI 헤드, 대당 6,000~20,000달러, 약 20년간 추정 판매 4,000~5,000대), Realbotix(Aria·Melody, 최상위 175,000달러, “사회적 동반자”로 마케팅), 중국 Starpery, DS Doll / WM Doll. 아직 대량 판매 물량은 없다.</li>
+    <li><b>상장 종목은 사실상 하나:</b> Realbotix Corp.(TSXV: XBOT / OTC: XBOTF / 프랑크푸르트: 76M0). 2024년 Tokens.com이 Abyss Creations·Simulacra를 인수해 재편했다. 시가총액 약 4,990만 캐나다달러(2026년 11월), 주가는 11월 23일 약 0.165 캐나다달러로 연초 대비 약 −62%, FY2026 3분기 매출은 약 35만 달러, EPS −0.01달러의 적자 마이크로캡이다.</li>
+    <li><b>구조 변동:</b> 2026년 2월 Realbotix는 로봇 자회사 Realbotix LLC를 Onconetix(나스닥: ONCO)에 전액 주식으로 매각하기로 합의했고(성인 소비자 사업인 Abyss Creations는 모회사에 잔류), 로봇 부문 나스닥 상장을 위한 외부 기한은 2027년 3월 31일로 연장됐다.</li>
+    <li><b>규제:</b> 성인용 섹스돌·로봇은 미국에서 성인 대상 소유·판매가 대체로 합법이다. 쟁점은 아동형 제품이다. CREEPER Act(H.R. 4655)가 2018년 6월 하원을 통과했으나 상원에서 멈췄고, CREEPER Act 2.0이 재발의됐다. 플로리다·테네시·켄터키·유타·하와이는 주법으로 금지한다. 그 외 장벽은 광고 제한, 결제사·앱스토어 정책, 일부 국가의 수입 규제, 기관투자자의 평판·ESG 배제다.</li>
+  </ul>
+  <p class="src">출처: <a href="https://pmarketresearch.com/auto/sex-robot-market/">PW Consulting</a> · <a href="https://www.intelmarketresearch.com/ai-sex-dolls-market-23682">Intel Market Research</a> · <a href="https://www.realbotix.tech/about">Realbotix</a> · <a href="https://www.stockwatch.com/News/Item/Z-C!XBOT-3880425/C/XBOT">Stockwatch (2026-11-09)</a> · <a href="https://www.congress.gov/congressional-record/volume-164/issue-98/house-section/article/H5119-1">Congress.gov — CREEPER Act 기록</a></p>
+</section>
+
+<!-- ================= 4 ================= -->
+<section id="s4">
+  <h2>4. 휴머노이드 시장 — 작고, 전망은 기관마다 2배 이상 갈린다</h2>
+  <p class="sub">Q4 판정: 상장 플레이어와 시장 존재는 <span class="badge b-ok">확인됨</span> · 규모 전망의 정밀도는 <span class="badge b-un">미확인</span></p>
+
+  <div class="chartcard">
+    <h3>2030년 휴머노이드 시장 전망 — 조사기관별 (십억 달러)</h3>
+    <p class="cap">같은 시장을 두고도 정의에 따라 6~14.1까지 갈린다. 막대는 각 기관이 발표한 2030년 전망치 그대로다.</p>
+    <svg viewBox="0 0 640 250" role="img" aria-label="2030년 휴머노이드 시장 전망: Yole 약 6, Ameco 6.36, Research and Markets 7, JPData 14.1 십억 달러">
+      <line x1="180" y1="20" x2="180" y2="205" stroke="var(--line)" stroke-width="1.2"/>
+      <g font-size="13">
+        <text x="170" y="48" text-anchor="end" fill="var(--ink)">Yole Group</text>
+        <rect x="180" y="32" width="183" height="22" fill="var(--accent)"/>
+        <text x="371" y="48" fill="var(--ink)" font-weight="700">~$6bn</text>
+        <text x="170" y="88" text-anchor="end" fill="var(--ink)">Ameco Research</text>
+        <rect x="180" y="72" width="194" height="22" fill="var(--accent)"/>
+        <text x="382" y="88" fill="var(--ink)" font-weight="700">$6.36bn</text>
+        <text x="170" y="128" text-anchor="end" fill="var(--ink)">Research &amp; Markets</text>
+        <rect x="180" y="112" width="214" height="22" fill="var(--accent)"/>
+        <text x="402" y="128" fill="var(--ink)" font-weight="700">$7bn</text>
+        <text x="170" y="168" text-anchor="end" fill="var(--ink)">JPData (기본 시나리오)</text>
+        <rect x="180" y="152" width="430" height="22" fill="var(--accent)"/>
+        <text x="618" y="168" fill="var(--ink)" font-weight="700" text-anchor="end" dy="-28">$14.1bn</text>
+      </g>
+      <line x1="180" y1="205" x2="610" y2="205" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="180" y="226" font-size="12" fill="var(--muted)">0</text>
+      <text x="395" y="226" font-size="12" fill="var(--muted)" text-anchor="middle">7</text>
+      <text x="610" y="226" font-size="12" fill="var(--muted)" text-anchor="end">14 (십억 달러)</text>
+    </svg>
+    <p class="cap">2025년 시장 규모 추정도 5.29억(JPData)~20.1억 달러(Ameco)로 갈린다. 공통점은 하나 — 오늘은 작고 대부분 파일럿·공장 배치 단계라는 것이다. Unitree는 2025년 휴머노이드 약 5,500대를 출하했고, 테슬라는 2025년 옵티머스 5,000대를 목표로 했으나 실제 생산은 수백 대 수준으로 보도됐다.</p>
+  </div>
+
+  <h3 class="blk">상장된 휴머노이드 플레이어 (2026년 11월 23일 기준)</h3>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th>회사</th><th>티커</th><th>거래소</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td class="tk" data-l="회사">Agility Robotics</td><td data-l="티커">AGLT (워런트 AGLTW)</td><td data-l="거래소">Nasdaq</td><td data-l="비고">2026년 11월 5일 Churchill XI SPAC으로 상장. Digit — 물류 상용 배치 1호. 2025년 매출 180만 달러, 영업손실 약 1.4억 달러</td></tr>
+      <tr><td class="tk" data-l="회사">Unitree Robotics</td><td data-l="티커">688836</td><td data-l="거래소">상하이 STAR</td><td data-l="비고">2026년 8월 19일 상장, 공모가 150.80위안, 데뷔 +460% 후 급락. G1은 16,000달러부터로 최저가</td></tr>
+      <tr><td class="tk" data-l="회사">UBTECH Robotics</td><td data-l="티커">9880</td><td data-l="거래소">HKEX</td><td data-l="비고">2023년 12월 29일 상장. 2026년 11월 24일 62.5 홍콩달러, 시총 약 340억 홍콩달러, 연초 대비 −50%</td></tr>
+      <tr><td class="tk" data-l="회사">Rainbow Robotics</td><td data-l="티커">277810</td><td data-l="거래소">KOSDAQ</td><td data-l="비고">2021년 2월 3일 상장. 삼성전자가 약 35% 보유</td></tr>
+      <tr><td class="tk" data-l="회사">Dobot</td><td data-l="티커">2432</td><td data-l="거래소">HKEX</td><td data-l="비고">2024년 12월 23일 상장</td></tr>
+      <tr><td class="tk" data-l="회사">Tesla (옵티머스 내포)</td><td data-l="티커">TSLA</td><td data-l="거래소">Nasdaq</td><td data-l="비고">옵티머스는 자동차·에너지 회사 안의 매출 전(前) 사업</td></tr>
+      <tr><td class="tk" data-l="회사">XPeng (IRON 휴머노이드)</td><td data-l="티커">XPEV / 9868</td><td data-l="거래소">NYSE / HKEX</td><td data-l="비고">휴머노이드는 본업인 EV 안의 한 사업</td></tr>
+      <tr><td class="tk" data-l="회사">Doosan Robotics</td><td data-l="티커">454910</td><td data-l="거래소">KOSPI</td><td data-l="비고">협동로봇 중심</td></tr>
+      <tr><td class="tk" data-l="회사">Realbotix (동반 휴머노이드)</td><td data-l="티커">XBOT / XBOTF</td><td data-l="거래소">TSXV / OTC</td><td data-l="비고">3절 참조 — 섹스·동반 로봇 유일의 순수 상장사</td></tr>
+      <tr><td class="tk" data-l="회사">Nvidia (공급자)</td><td data-l="티커">NVDA</td><td data-l="거래소">Nasdaq</td><td data-l="비고">칩·시뮬레이션 공급. 섹스 테마와 연결 없음</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>비상장:</b> Figure AI(Figure 02/03, BMW 파일럿, 2025년 9월 10억 달러 시리즈 C 후 기업가치 390억 달러), 1X(NEO, 가정용), Apptronik(Apollo), AgiBot(2025년 Omdia 집계 출하 1위), Boston Dynamics(Atlas, 현대차 소유 — 현대차 005380으로만 간접 노출). 노출 경로는 위 상장 순수 플레이어, TSLA·XPEV, 공급자(Nvidia, Harmonic Drive, Nabtesco 등), 휴머노이드·로봇 ETF(예: KraneShares KOID — 보유 종목은 대부분 공급자)다.</p>
+  <p class="src">출처: <a href="https://embodiedwire.com/humanoid-robot-stocks-list">Embodied Wire — 상장사 목록 (2026-11-24 열람)</a> · <a href="https://www.amecoresearch.com/market-report/humanoid-robot-market-277171">Ameco Research</a> · <a href="https://www.researchandmarkets.com/reports/6233904/commercial-humanoid-robotics-market-size">Research and Markets</a> · <a href="https://www.jpdata.co/data/humanoid/the-dataset.html">JPData</a></p>
+</section>
+
+<!-- ================= 5 ================= -->
+<section id="s5">
+  <h2>5. 머스크의 자녀 — “열 명 가까이”가 아니라 확인된 것만 14명</h2>
+  <p class="sub">Q5 판정: <span class="badge b-ok">확인됨</span> — 단, 사용자 수치는 과소평가</p>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th>어머니</th><th class="num">자녀 수</th><th>자녀</th></tr></thead>
+    <tbody>
+      <tr><td class="tk" data-l="어머니">Justine Wilson</td><td class="num" data-l="자녀 수">6</td><td data-l="자녀">Nevada Alexander(2002년생, 생후 10주에 영아돌연사), 쌍둥이 Vivian Jenna·Griffin(2004), 세쌍둥이 Kai·Saxon·Damian(2006)</td></tr>
+      <tr><td class="tk" data-l="어머니">Grimes</td><td class="num" data-l="자녀 수">3</td><td data-l="자녀">X Æ A-Xii(2020), Exa Dark Sideræl(2021), Techno Mechanicus(2022)</td></tr>
+      <tr><td class="tk" data-l="어머니">Shivon Zilis</td><td class="num" data-l="자녀 수">4</td><td data-l="자녀">쌍둥이 Strider·Azure(2021), Arcadia(2024년 2월 28일), Seldon Lycurgus(2025년 2월 발표)</td></tr>
+      <tr><td class="tk" data-l="어머니">Ashley St. Clair</td><td class="num" data-l="자녀 수">1</td><td data-l="자녀">Romulus(2024년 9월생, 2025년 2월 공개)</td></tr>
+      <tr><td class="tk" data-l="어머니"><b>합계</b></td><td class="num" data-l="자녀 수"><b>14</b></td><td data-l="자녀">생존 13명. 14명이 “공개 확인된 최소치”다</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><span class="badge b-un">미확인</span> St. Clair는 2026년 5월 NYT에 머스크가 일본 팝스타와의 사이에도 자녀가 있다고 말했다고 전했고, WSJ는 실제 숫자가 공개된 것보다 많을 수 있다고 했다. 검증되지 않았으므로 14명을 확정 하한으로 본다.</p>
+  <div class="note"><b>가설과의 관계:</b> 머스크의 다자녀는 인구 축소 음모와 정반대 방향이다. 그는 “저출산에 따른 인구 붕괴가 지구 온난화보다 훨씬 큰 문명의 위험”(X, 2022년 8월 26일), “문명이 직면한 가장 큰 위험”(2022년 7월 7일)이라고 말하며 “인구 과소 위기를 돕기 위해 최선을 다하고 있다”고 했다. UN은 세계 인구가 2084년경 약 100억에서 정점을 찍은 뒤 완만히 감소할 것으로 전망한다 — 인구학자들이 말하는 “붕괴”는 아니다.</div>
+  <p class="src">출처: <a href="https://people.com/all-about-elon-musk-children-11678749">People</a> · <a href="https://parade.com/celebrities/elon-musk-children">Parade</a> · <a href="https://elonmuskarchive.org/elon-musk-quotes-about-the-birth-rate">Elon Musk Archive — 출산율 발언</a> · <a href="https://rael.berkeley.edu/2022/10/elon-musk-says-population-collapse-is-a-bigger-threat-than-climate-change-is-he-right/">UC Berkeley Rausser College</a></p>
+</section>
+
+<!-- ================= 6 ================= -->
+<section id="s6">
+  <h2>6. 코로나 인구 축소설 — 기원조차 미확정, “의도적 축소”의 증거는 없음</h2>
+  <p class="sub">Q6 판정: <span class="badge b-no">반박됨</span></p>
+  <ul>
+    <li><b>WHO SAGO 독립 평가(2025년 6월, 78쪽; 2026년 2월 26일 Nature에 27명 중 23명의 요약 게재):</b> “대부분의 동료심사 과학 증거는 동물 기원(박쥐, 화난 시장 인근 중간 숙주 경유 유력)을 지지한다.” 다만 중국 측 추가 자료가 공유되기 전까지 “SARS-CoV-2가 언제·어디서·어떻게 인간 집단에 들어왔는지 확신할 수 없으며”, 실험실 관련 사고를 배제할 수도 없다고 했다. 위원 3명은 실험실 유출 평가 자체에 증거가 없다며 반대했다.</li>
+    <li><b>유전체 증거(Andersen et al., Nature Medicine, 2020년 3월):</b> “SARS-CoV-2는 실험실에서 만들거나 의도적으로 조작한 바이러스가 아니다.” 결합 부위 특징은 공학이 아닌 자연선택을 가리킨다.</li>
+    <li><b>미국 정보기관:</b> 사고성 실험실 유출(FBI·에너지부)과 자연 기원(국가정보위원회 + 4개 기관)으로 갈리지만, <b>전 기관이 “생물무기로 공학된 바이러스가 아니다”에는 동의</b>한다.</li>
+  </ul>
+  <p>의도적 인구 축소에 대해서는 문서, 내부고발, 유전체, 역학 어느 쪽으로도 뒷받침 증거가 없다. 이 주장은 서로 다른 세 가지 — (a) 미확정인 기원, (b) 가상의 실험실 사고, (c) 의도적 인구 축소 무기 — 를 하나로 뭉뚱그린다. (c)에는 증거가 없다.</p>
+  <p class="src">출처: <a href="https://www.nature.com/articles/d41586-026-00530-y?error=cookies_not_supported&code=0de4f65f-31ea-4062-99d5-7c208d465340">Nature — WHO SAGO 요약</a> · <a href="https://www.eurekalert.org/news-releases/696164">EurekAlert (Andersen et al.)</a> · <a href="https://skeptical-science.com/science/was-covid-a-lab-leak-or-natural-spillover-what-the-evidence-really-shows/">Skeptical Science</a></p>
+</section>
+
+<!-- ================= 7 ================= -->
+<section id="s7">
+  <h2>7. 투자 각도 — 종목은 실재, 연결고리는 투기</h2>
+  <p class="sub">Q7 판정: 종목 존재는 <span class="badge b-ok">확인됨</span> · “섹스 테제”로 사는 것은 <span class="badge b-un">근거 없는 투기</span></p>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th>각도</th><th>티커</th><th>상태</th><th>투기성</th></tr></thead>
+    <tbody>
+      <tr><td class="tk" data-l="각도">Tesla / 옵티머스</td><td data-l="티커">TSLA (Nasdaq)</td><td data-l="상태">실재·유동성 높음. 옵티머스는 자동차 회사의 작고 매출 없는 부분. 섹스 로봇 제품 없음</td><td data-l="투기성"><span class="badge b-no">높음</span> 섹스 테제로 사면 근거 없음</td></tr>
+      <tr><td class="tk" data-l="각도">휴머노이드 순수 플레이</td><td data-l="티커">AGLT, 688836, 9880, 277810, 2432</td><td data-l="상태">2026년 실재 상장. 대부분 초기 매출·적자, 변동성 큼 (Unitree 데뷔 +460% 후 급락, UBTECH 연초 대비 −50%)</td><td data-l="투기성"><span class="badge b-un">중간</span> 테마는 실재, 시점·규모 미증명</td></tr>
+      <tr><td class="tk" data-l="각도">대기업 내 휴머노이드</td><td data-l="티커">XPEV, 005380 (현대차·Boston Dynamics 간접)</td><td data-l="상태">실재</td><td data-l="투기성"><span class="badge b-ok">낮음~중간</span></td></tr>
+      <tr><td class="tk" data-l="각도">섹스·동반 로봇</td><td data-l="티커">XBOT (TSXV) / XBOTF (OTC)</td><td data-l="상태">시총 약 4,990만 캐나다달러, 분기 매출 약 35만 달러, 적자 마이크로캡. 로봇 부문은 ONCO(나스닥)에 매각 중</td><td data-l="투기성"><span class="badge b-no">높음</span> 작고 비유동적, 머스크와 무관</td></tr>
+      <tr><td class="tk" data-l="각도">뉴럴링크 노출</td><td data-l="티커">없음 — 비상장</td><td data-l="상태">상장된 순수 BCI 종목 확인 안 됨. 직접 투자 불가</td><td data-l="투기성">투자 불가</td></tr>
+      <tr><td class="tk" data-l="각도">공급자 (곡괭이와 삽)</td><td data-l="티커">NVDA, Harmonic Drive, Nabtesco 등 / ETF KOID</td><td data-l="상태">실재·유동성 높음</td><td data-l="투기성"><span class="badge b-ok">낮음</span> AI·로봇 공급자로서는. 섹스 테마와 연결 없음</td></tr>
+      <tr><td class="tk" data-l="각도">“인구 축소” 헤지</td><td data-l="티커">없음</td><td data-l="상태">이 주장에 tied된 투자 상품 확인 안 됨</td><td data-l="투기성">투자 테제 아님</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><b>방어 가능한 두 테마:</b> ① 범용 휴머노이드·자동화, ② 작은 동반 로봇 틈새시장. 둘 다 “머스크가 섹스 산업을 노린다”는 사슬 없이, 각자의 매출·출하·규제 근거로 판단해야 한다. 참고로 TSLA 실시간 시세는 이번 조사에서 데이터 도구가 결과를 반환하지 않아 인용하지 않았다.</div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section id="s8">
+  <h2>8. 젠슨 황 스캔들 — 사실이지만, 섹스 로봇 가설과는 무관하다</h2>
+  <p class="sub">Q8 판정: 사건 자체는 <span class="badge b-ok">확인됨</span> · 가설의 근거로는 <span class="badge b-no">성립 안 함</span> · 11월 12일 기준 브리프는 이제 구식 — 황은 CEO로 복귀했다</p>
+  <p>아래 타임라인의 뼈대(불륜 인정, 11월 12일 사임 발표, 11월 23일 복귀)는 엔비디아의 공식 발표(투자자 공시)와 SEC 공시, Reuters 보도가 교차 확인한다. 반면 개별 관계의 세부, Alice Huang의 정보기관 소속 여부, 칩 출하 관여설은 출처가 “보도·주장” 수준이라고 명시한 부분만 그대로 옮겼고, 그 구분을 각 항목에 표시했다.</p>
+
+  <div class="tl">
+    <div class="ev"><span class="d">10월 29일</span><p>NYT, 미국 정보당국자들이 Megaspeed 전 임원 Alice Huang의 중국 정보기관 연계와 젠슨 황과의 가까운 관계를 우려했다고 보도. <span>Reuters는 그녀의 중국 정부 소속을 확인하지 못했고 중국은 부인 — “간첩” 여부는 보도·의심 수준이지 확인된 사실이 아니다. 두 황 씨는 친척이 아니다.</span></p></div>
+    <div class="ev"><span class="d">11월 8일</span><p>황, 직원들에게 “아내에게 충실하지 못했다”고 인정하고 사과. 이사회는 독립 조사를 개시하고, 엔비디아 영업비밀이나 국가안보가 침해됐다고 믿을 이유는 없다고 밝혔다.</p></div>
+    <div class="ev"><span class="d">11월 9~10일</span><p>주주 집단소송 <i>Kistenmacher v. NVIDIA Corp.</i>(캘리포니아 북부지법, 5:26-cv-13488) 제기 — 관계 은폐와 Megaspeed 관련 오도 발언으로 주주를 속였다는 주장. 주주대표 신청 마감 2027년 1월 8일. 이사회는 Wachtell Lipton(준 H. 김 전 뉴욕남부지검 검사장 대행)을 조사 주체로 선임. 파생소송과 SEC 민사 조사도 보도됐고, FBI는 황이 표적이 됐는지를 별도로 검토 중으로 알려졌다.</p></div>
+    <div class="ev"><span class="d">11월 11~12일</span><p>NYT가 두 번째로 부하 직원이자 헬스케어 VP인 Kimberly Powell과의 관계를, Reuters가 세 번째로 또 다른 직원과의 관계를 보도했다 — 총 세 건의 혼외 관계 주장. <span>이 과정에서 Megaspeed를 통해 75억~120억 달러의 엔비디아 칩이 중국으로 출하되는 데 관계가 작용했다는 보도가 있으나, 확립된 사실은 아니다.</span></p></div>
+    <div class="ev hot"><span class="d">11월 12일</span><p>엔비디아, 황의 사장·CEO·이사 사임을 “즉시 효력”으로 발표. CFO Colette Kress가 임시 CEO 겸임, Harvey C. Jones가 초대 이사회 의장에 취임.</p></div>
+    <div class="ev"><span class="d">11월 17일</span><p>FY2027 3분기 실적 발표(예정대로): 매출 1,158억 달러(전년 대비 +103%), 데이터센터 1,076억 달러, GAAP EPS 2.70달러. 콜에서 Jones 의장은 이사회가 사임을 “만장일치로 수락”했고 “젠슨을 CEO로 복귀시킬 의사가 없다”고 말했다.</p></div>
+    <div class="ev hot"><span class="d">11월 23일</span><p>이사회, 만장일치로 황을 사장·CEO·이사로 <b>복귀</b>시켰다. “미국 정부의 고위급” 의견을 들었고 “복귀가 국가안보 위험을 만들지 않는다고 확신”하며 그의 솔직함과 리더십에 만족한다고 밝혔다. Kress는 CFO 전임으로, Jones는 의장으로 잔류. 주가는 당일 약 32~33% 급등했고 트럼프 대통령이 복귀를 공개 지지했다. <span>단, Wachtell 조사는 끝나지 않았다 — 이사회는 “결론까지 진행할 것”이라고 했다. 황은 12월 1일 의회 증언 예정으로 보도됐다.</span></p></div>
+  </div>
+
+  <h3 class="blk">왜 이 사건이 가설의 근거가 되지 못하는가</h3>
+  <p>이것은 <b>지배구조·평판·국가안보 스캔들</b>이다. 부하 직원과의 혼외 관계(행동강령 문제), 법무책임자·이사회 기망 의혹, 외국 정보기관의 접근 표적 의혹, 수출통제 노출, 주주 공시 책임이 핵심이다. 상대는 실제 사람이었고 대면 관계였다. 황이나 엔비디아가 로봇·기술적 성적 대안을 모색했다는 정황은 어떤 출처에도 없다.</p>
+  <p>남는 연결은 “바쁘고 힘 있는 사람도 성적 욕구가 있고, 그것이 때로 자신을 해치는 방식으로 표출된다”는 일반론뿐인데, 이는 인류 역사 내내의 평범한 불륜과 다를 바 없어 로봇 대안을 가리키는 증거가 되지 못한다. 이 사건을 섹스 로봇 투자 테제의 증거로 쓰는 것은 논리적 비약이다. 투자 관점에서 별도로 남는 것은 NVDA의 핵심 인물·지배구조 리스크와 미·중 수출통제 오버행이며, 복귀 당일 약 33% 급등은 시장이 일단 그 오버행 해소를 반겼다는 뜻이다 — 미완의 조사, SEC 조사, 의회 증언이 남아 있는 상태에서.</p>
+  <p class="src">출처: <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/default.aspx">NVIDIA Investor Relations (11월 12일, 1차 출처)</a> · <a href="https://www.reuters.com/world/china/how-nvidia-ceo-jensen-huang-got-entangled-china-chip-spy-scandal-2026-11-23/">Reuters (11월 23일)</a> · <a href="https://www.wsj.com/articles/nvidia-board-reinstates-jensen-huang-as-ceo-a6b49914">WSJ — 복귀</a> · <a href="https://www.cnn.com/2026/11/23/tech/nvidia-reinstates-jensen-huang-ceo">CNN (11월 23일)</a> · <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">SEC — Q3 FY27 실적</a></p>
+</section>
+
+<!-- ================= 9 ================= -->
+<section id="s9">
+  <h2>9. 가상화폐 결제 — 성인 산업에서 실제로 쓰인다, 그러나 비중은 1%이고 머스크와의 연결은 없다</h2>
+  <p class="sub">Q9 판정 (추가 조사, 2026년 11월 24일): 성인 산업의 코인 결제 사용은 <span class="badge b-ok">확인됨</span> · “로봇 매춘의 이상적 결제 시스템”이라는 평가와 머스크 의도 연결은 <span class="badge b-un">미확인·추측</span></p>
+
+  <h3 class="blk">실제로 쓰이는가 — 쓰인다. 동인은 “이상적이라서”가 아니라 “은행에서 쫓겨나서”다</h3>
+  <ul>
+    <li><b>Pornhub × Verge (2018년 4월 17일):</b> Pornhub가 프라이버시 성향 코인 Verge(XVG)를 프리미엄 결제 수단으로 채택했다. Brazzers와 성인 게임 포털 Nataku도 함께 채택했고, Pornhub 부사장 Corey Price는 “성인 산업은 VHS, 신용카드 결제, VR처럼 신기술 채택에 핵심 역할을 해 왔다”고 말했다.</li>
+    <li><b>카드망 퇴출이 코인을 밀어 넣었다:</b> 2020년 Visa와 Mastercard가 Pornhub 결제를 차단하자 코인의 중요도가 커졌다. Pornhub는 2020년에 비트코인과 라이트코인을 추가했고, 현재 모델 정산(페이아웃) 수단으로 <b>USDC(ERC20)와 Verge</b>를 공식 안내한다(최소 100달러, 월 1회). 2026년 4월에는 정산 스테이블코인을 USDT에서 USDC로 바꿨다는 보도가 있다.</li>
+    <li><b>성노동자들의 직접 수취:</b> 공연자들이 2014년경부터 비트코인을 직접 받기 시작했고, 프라이버시가 필요한 경우 Zcash의 차폐 거래나 Monero(XMR)를 쓴다는 증언이 다수다. 성인 전용 결제 서비스 SpankPay(SpankChain)는 BTC·ETH·LTC에 프라이버시 코인 ZEC·XMR까지 받았다.</li>
+    <li><b>왜 기존 금융이 안 되는가:</b> Visa·Mastercard는 성인 가맹점을 “고위험”으로 분류해 5~19%의 수수료와 커미션을 물리고, 그나마도 갑자기 끊길 수 있다. PayPal·Venmo 등 32개 금융 서비스가 성 관련 종사자를 차별한다는 목록이 있을 정도다. 코인은 이 디뱅킹(debanking)의 우회로로 들어왔다.</li>
+    <li><b>반례 — OnlyFans는 코인을 받지 않는다:</b> 최대 구독형 성인 플랫폼 OnlyFans는 직접 코인 결제를 지원하지 않고 Visa·Mastercard 카드만 받는다. 코인 결제가 성인 산업의 표준은 아니다.</li>
+  </ul>
+
+  <h3 class="blk">그런데도 “킬러 앱”은 되지 못했다 — 비중 약 1%</h3>
+  <p>Cointelegraph 매거진의 추적에 따르면, 2018년의 대대적인 홍보에도 불구하고 약 2년 뒤 Pornhub가 밝힌 코인 결제 비중은 <b>전체의 약 1%</b>에 머물렀다. “포르노 결제가 코인의 킬러 앱이 될 것”이라는 예상은 빗나간 셈이다. 섹스 로봇 <b>하드웨어</b> 구매 결제에 코인이 쓰인다는 자료는 이번 조사에서 찾지 못했다 — 확인되는 사용처는 성인 콘텐츠·서비스 결제와 크리에이터 정산이지, 로봇 매춘 사업의 결제망이 아니다. 그런 사업 자체가 아직 존재하지 않기 때문이다.</p>
+
+  <h3 class="blk">결제 수단으로서의 장단점</h3>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th>항목</th><th>장점 (확인됨)</th><th>단점·한계 (확인됨)</th></tr></thead>
+    <tbody>
+      <tr><td class="tk" data-l="항목">프라이버시</td><td data-l="장점">카드 명세서에 성인 사이트 이름이 남지 않는다. Monero는 송신자·수신자·금액을 기본값으로 숨기고, Zcash는 차폐 거래를 제공한다</td><td data-l="단점">비트코인·이더리움은 익명이 아니라 가명이다 — 공개 원장에 모든 거래가 영구 기록되고, KYC 거래소와 주소가 연결되면 추적이 가능하다. “완전 익명”은 프라이버시 코인에만 해당한다</td></tr>
+      <tr><td class="tk" data-l="항목">취소·환불</td><td data-l="장점">차지백(결제 취소)이 없어 판매자가 사기성 환불에서 자유롭다</td><td data-l="단점">뒤집으면 소비자 보호도 없다 — 잘못 보낸 결제는 되돌릴 수 없다</td></tr>
+      <tr><td class="tk" data-l="항목">검열 저항</td><td data-l="장점">은행·카드사가 일방적으로 끊기 어렵고, 국경을 넘는 결제가 싸고 빠르다</td><td data-l="단점">거래소·법정화폐 출구에서는 여전히 끊긴다 — 아래 규제 항목</td></tr>
+      <tr><td class="tk" data-l="항목">가격 변동성</td><td data-l="장점">—</td><td data-l="단점">BTC·XVG 등은 가격이 크게 흔들려 대금 수취에 부적합하다. 그래서 실제 정산은 변동 없는 스테이블코인 USDC로 수렴했다 — “코인 결제”의 실물 승자는 프라이버시 코인이 아니라 달러 연동 코인이다</td></tr>
+      <tr><td class="tk" data-l="항목">규제</td><td data-l="장점">프라이버시 코인 보유 자체는 미국 등 대부분 국가에서 불법이 아니다 (규제는 사업자를 향한다)</td><td data-l="단점">Binance가 2024년 2월 20일 XMR 현물을 상장폐지했고 OKX(2024년 1월), Kraken 유럽경제지역(2024년 10월)도 뒤를 이었다. 2024년 한 해에만 프라이버시 코인 약 60종이 중앙화 거래소에서 상장폐지됐다. EU 자금세탁방지규정은 2027년 7월 10일부터 EU 사업자의 프라이버시 코인 계좌를 금지한다. 한국·일본 거래소도 이미 수년 전에 제외했다</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="blk">머스크와의 연결 — 코인 행보는 실재, 성인 결제 구조 의도는 증거 없음</h3>
+  <p>머스크와 코인의 연결 자체는 사실이다. 테슬라는 2021년 2월 비트코인 15억 달러 매입을 공시했고(차량 결제 수용 후 환경 문제로 중단), 2022년 1월부터 테슬라 굿즈 결제에 도지코인을 받는다. 머스크 본인은 비트코인·이더리움·도지코인을 보유한다고 공개 발언했다. 그러나 이 행보 어디에도 성인 산업, 섹스 로봇, 로봇 매춘 결제와 연결되는 발언·제품·공시는 없다. 테슬라가 받는 코인 결제는 굿즈 판매가 전부이며, 도지코인은 프라이버시 코인도 아니다(공개 원장). “가상화폐가 로봇 매춘에 이상적이므로 머스크가 이 구조를 설계하고 있다”는 주장은, 앞선 절들과 같은 패턴 — 실재하는 부품(성인 산업의 코인 사용 + 머스크의 코인 행보)을 증거 없는 인과로 이은 것이다. <span class="badge b-un">연결고리 미확인</span></p>
+
+  <h3 class="blk">투자 노출과 투기성</h3>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th>노출</th><th>티커</th><th>상태</th><th>투기성</th></tr></thead>
+    <tbody>
+      <tr><td class="tk" data-l="노출">스테이블코인 발행사</td><td data-l="티커">CRCL (NYSE, Circle)</td><td data-l="상태">USDC 발행사. 2025년 6월 상장. 2025년 매출 27.5억 달러, USDC 유통량 2025년 말 753억 달러. 시총 약 184억 달러(2026년 10월 30일), 1년 수익률 −42.9%</td><td data-l="투기성"><span class="badge b-un">중간</span> 스테이블코인 인프라로서는 실재. 성인 결제 비중은 회사 매출에서 미미할 것으로 보이나 그 수치 자체는 미확인</td></tr>
+      <tr><td class="tk" data-l="노출">거래소</td><td data-l="티커">COIN (Nasdaq, Coinbase)</td><td data-l="상태">미국 최대급 거래소, USDC 공동 설립·수익 공유. 2025년 매출 71.8억 달러, 시총 약 380억 달러(2026년 10월 30일), 1년 수익률 −58.3%</td><td data-l="투기성"><span class="badge b-ok">낮음~중간</span> 코인 인프라 일반 노출. 성인·로봇 테제와 무관</td></tr>
+      <tr><td class="tk" data-l="노출">프라이버시 코인 직접 보유</td><td data-l="티커">XMR, ZEC, XVG (코인)</td><td data-l="상태">XMR은 Binance·OKX 등 주요 거래소에서 상장폐지돼 유동성과 법정화폐 환전이 제한된다. XVG는 Pornhub 채택 코인이나 소형 코인이다</td><td data-l="투기성"><span class="badge b-no">높음</span> 규제·상장폐지 리스크가 구조적</td></tr>
+      <tr><td class="tk" data-l="노출">성인 전용 토큰</td><td data-l="티커">SPANK 등 (코인)</td><td data-l="상태">SpankChain 같은 성인 산업 특화 토큰이 존재하나 극소형·비유동적이다</td><td data-l="투기성"><span class="badge b-no">매우 높음</span></td></tr>
+      <tr><td class="tk" data-l="노출">“로봇 매춘 결제” 테제 자체</td><td data-l="티커">해당 없음</td><td data-l="상태">결제될 사업(로봇 매춘) 자체가 존재하지 않고, 성인 코인 결제도 전체의 약 1%에 그친다</td><td data-l="투기성">투자 테제 아님 — 위 노출들은 코인 결제 인프라 일반으로만 평가할 것</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src">출처: <a href="https://cointelegraph.com/magazine/porn-payments-crypto-killer-app">Cointelegraph Magazine — 포르노 결제와 코인 (비중 약 1%)</a> · <a href="https://ct.com/news/pornhub-starts-accepting-verge-as-payment-calls-the-move-critical-for-crypto-adoption">Cointelegraph (2018-04-17, Pornhub×Verge)</a> · <a href="https://hotofmai.ai/get-paid-in-crypto-for-ai-adult-content">Pornhub 모델 정산 안내 정리 (USDC·Verge, 2026-11-23 열람)</a> · <a href="https://news-en.weareblox.com/pornhub-accepts-bitcoin-altcoins-and-stablecoins-but-what-about-onlyfans/">WeAreBlox (2026-11-12, USDT→USDC 전환·OnlyFans 카드 전용)</a> · <a href="https://melmagazine.com/en-us/story/the-unending-necessity-of-crypto-payments-for-sex-worker">MEL Magazine — 성노동자와 코인</a> · <a href="https://ghostswap.io/monero-delistings/">Monero 상장폐지 목록 (2026-10-20 확인)</a> · <a href="https://www.coingecko.com/learn/3-most-popular-privacy-coins-and-the-tech-behind-them">CoinGecko — 프라이버시 코인 규제</a> · <a href="https://www.investopedia.com/10-biggest-blockchain-companies-5213784">Investopedia — COIN·CRCL (2026-10-30 기준)</a></p>
+</section>
+
+<div class="openq">
+  <h3>확인하지 못한 것 (열린 질문)</h3>
+  <ul>
+    <li>TSLA 실시간 시세·주가 이력 — 조사 도구가 2026년 11월 24일 파싱 가능한 결과를 반환하지 않아 이 페이지에 어떤 TSLA 가격도 인용하지 않았다. (UBTECH·XBOT 가격은 Finnhub 검색 스니펫 기준.)</li>
+    <li>옵티머스 3세대 손의 정확한 사양 — 테슬라 공식 스펙시트가 없어 22 자유도·힘줄 수치는 특허·2차 보도 기반이다.</li>
+    <li>Alice Huang이 실제로 중국 정보기관 소속인지 — NYT·미국 당국자 보도, Reuters 미확인, 중국 부인. 미해결.</li>
+    <li>Wachtell 조사가 비밀 침해를 발견할지 — 2026년 11월 24일 현재 진행 중.</li>
+    <li>섹스 로봇·휴머노이드 시장 규모의 정확한 값 — 조사기관마다 정의와 범위가 달라 공적·권위 있는 단일 수치는 존재하지 않는다.</li>
+    <li>섹스 로봇 하드웨어 구매에서 가상화폐가 쓰이는지, 성인 결제에서 코인이 차지하는 최신 비중 — Pornhub의 약 1% 수치는 약 2020년 시점 공개치이며, 그 이후의 공식 갱신치는 확인하지 못했다.</li>
+  </ul>
+</div>
+
+<footer>
+  <h2>조사 방법과 한계</h2>
+  <p>이 페이지는 2026년 11월 24일(KST) 웹 인덱스 기반으로 작성된 딥 리서치 보고서를 그대로 옮긴 것이며, 9절(가상화폐 결제)은 같은 날 후속 지시로 같은 기준으로 추가 조사한 내용이다. 모든 수치에는 출처 사이트를 붙였고, 보고서가 단서를 단 값(추정·보도·미검증)은 그 단서를 함께 표기했다. 보고서에 없는 수치·종목·링크는 추가하지 않았다. 이 페이지는 투자 권유가 아니며, 보고서의 최종 판정은 “부품은 일부 실재하나 인과 사슬은 증거가 없고 공식 목적과 모순된다”이다.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.fbtn');
+  var cards = document.querySelectorAll('.claim');
+  var count = document.getElementById('fcount');
+  var labels = {all:'주장 9건을 모두 표시 중', ok:'“확인됨” 판정만 표시 중', no:'“반박됨” 판정만 표시 중', un:'“미확인·추측” 판정만 표시 중'};
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var f = b.getAttribute('data-f');
+      var n = 0;
+      cards.forEach(function(c){
+        var show = (f==='all' || c.getAttribute('data-v')===f);
+        c.hidden = !show;
+        if(show) n++;
+      });
+      count.textContent = labels[f] + ' (' + n + '건)';
+    });
+  });
+})();
+</script>
+</body>
+</html>
