@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>UI/UX Pro Max 테스트 대시보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#020617;--primary:#0f172a;--secondary:#1e293b;--card:#0e1223;--muted:#1a1e2f;
+--fg:#f8fafc;--muted-fg:#a8b3c7;--border:#334155;--accent:#22c55e;--red:#ef4444;--amber:#f59e0b;--blue:#38bdf8;
+--radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Fira Sans","Noto Sans KR",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.mono{font-family:"Fira Code",monospace}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;padding:8px 0 18px}
+.eyebrow{color:var(--accent);font-family:"Fira Code",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:6px 0 8px;letter-spacing:-.02em}
+.lede{color:var(--muted-fg);max-width:680px;margin:0}
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--primary);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--muted-fg)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(34,197,94,.8)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 18px}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.tool b{display:block;font-size:15px}.tool span{color:var(--muted-fg);font-size:13px}
+.tool .st{color:var(--accent);font-family:"Fira Code",monospace;font-size:11px;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.card h2{margin:0 0 4px;font-size:19px}.sub{color:var(--muted-fg);font-size:13.5px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi{background:var(--primary);border:1px solid var(--border);border-radius:10px;padding:12px}
+.kpi label{display:block;color:var(--muted-fg);font-size:12px}.kpi strong{font-family:"Fira Code",monospace;font-size:21px}
+.up{color:var(--accent)}.down{color:var(--red)}.flat{color:var(--amber)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--border);background:var(--primary);color:var(--muted-fg);border-radius:999px;padding:8px 16px;transition:all .18s}
+.chip:hover{color:#fff;border-color:#64748b}.chip[aria-pressed="true"]{background:var(--accent);color:#0f172a;border-color:var(--accent);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted-fg);font-weight:500;font-size:12px;padding:8px;border-bottom:1px solid var(--border)}
+td{padding:11px 8px;border-bottom:1px solid #1e293b}
+td.num{font-family:"Fira Code",monospace;text-align:right}th.num{text-align:right}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.g{background:rgba(34,197,94,.15);color:#4ade80}.pill.r{background:rgba(239,68,68,.15);color:#f87171}.pill.a{background:rgba(245,158,11,.15);color:#fbbf24}
+.sample{font-size:12px;color:var(--amber);border:1px solid rgba(245,158,11,.4);border-radius:8px;padding:8px 10px;background:rgba(245,158,11,.07)}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.swatch{display:flex;align-items:center;gap:10px;text-align:left;background:var(--primary);border:1px solid var(--border);color:var(--fg);border-radius:10px;padding:10px;transition:border-color .18s}
+.swatch:hover{border-color:#64748b}.sw{width:30px;height:30px;border-radius:7px;border:1px solid var(--border);flex:none}
+.swatch small{display:block;color:var(--muted-fg)}.swatch .hex{font-family:"Fira Code",monospace;font-size:13px}
+.rules{margin:14px 0 0;padding:0;list-style:none;color:var(--muted-fg);font-size:13.5px}
+.rules li{padding:7px 0;border-top:1px solid #1e293b}.rules b{color:var(--fg)}
+section.block{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(22px,3.5vw,30px);margin:0}
+.num-badge{font-family:"Fira Code",monospace;color:var(--accent);font-size:14px}
+.answer{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.35);border-radius:var(--radius);padding:16px 18px;margin:14px 0}
+.answer strong{color:#4ade80}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.prompt{display:flex;gap:10px;align-items:flex-start;background:var(--primary);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:9px}
+.prompt p{margin:0;flex:1;font-size:14.5px}
+.copy{flex:none;background:var(--secondary);color:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 13px;font-size:13px;transition:all .18s}
+.copy:hover{border-color:var(--accent);color:#4ade80}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-top:1px solid #1e293b;color:var(--muted-fg);font-size:14.5px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--secondary);color:#fff;display:grid;place-items:center;font-family:"Fira Code",monospace;font-size:13px}
+.steps b{color:var(--fg)}
+.warn{color:#fbbf24}
+.people{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.builder{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-top:14px}
+label.fl{display:block;font-size:13px;color:var(--muted-fg);margin:0 0 6px}
+select,input[type=text]{width:100%;min-height:48px;background:var(--primary);border:1px solid var(--border);color:#fff;border-radius:10px;padding:11px 13px;font:inherit}
+.out{background:#020617;border:1px dashed var(--border);border-radius:10px;padding:14px;min-height:96px;font-size:15px;white-space:pre-wrap}
+.big-copy{width:100%;margin-top:10px;background:var(--accent);color:#0f172a;border:0;border-radius:10px;font-weight:800;padding:13px}
+footer{color:var(--muted-fg);font-size:13px;border-top:1px solid var(--border);margin-top:40px;padding-top:16px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:#fff;color:#0f172a;font-weight:700;border-radius:999px;padding:11px 20px;opacity:0;pointer-events:none;transition:all .2s;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.tools{grid-template-columns:1fr 1fr}.grid,.cols,.builder{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.tools{grid-template-columns:1fr}.swatches{grid-template-columns:1fr}th.hide,td.hide{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow">UI/UX Pro Max · Design System Test</div>
+    <h1>장 방향성 대시보드<br>테스트 화면</h1>
+    <p class="lede">오늘 설치한 UI/UX Pro Max에 “market direction dashboard fintech dark”를 넣어 뽑은 디자인 시스템을 그대로 적용한 화면이다. 아래에 Scrapling과 멍거 관점 사용법도 같이 정리했다.</p>
+  </div>
+  <span class="badge"><span class="dot"></span> OLED 다크 · 밀도 8/10 · 모션 4/10</span>
+</header>
+
+<div class="tools" aria-label="오늘 설치한 도구 상태">
+  <div class="tool"><span class="st">● READY</span><b>Concat</b><span>영상 자르고 붙이기 (MCP)</span></div>
+  <div class="tool"><span class="st">● APPLIED</span><b>UI/UX Pro Max</b><span>이 화면의 색·폰트·규칙 출처</span></div>
+  <div class="tool"><span class="st">● READY</span><b>Scrapling</b><span>웹페이지 긁어오기 (HTTP)</span></div>
+  <div class="tool"><span class="st">● READY</span><b>nuwa-skill</b><span>멍거 등 14명 사고방식</span></div>
+</div>
+
+<div class="grid">
+  <section class="card" aria-labelledby="dash">
+    <h2 id="dash">방향 판단 보드</h2>
+    <p class="sub">App Shell 패턴 — KPI 스트립 + 필터 가능한 표. 필터 버튼을 눌러보면 표가 실제로 걸러진다.</p>
+    <p class="sample">아래 숫자는 디자인 확인용 예시 데이터다. 실제 시세가 아니다.</p>
+    <div class="kpis">
+      <div class="kpi"><label>종합 방향</label><strong class="up">상승 우세</strong></div>
+      <div class="kpi"><label>야간선물 (예시)</label><strong class="up">+0.42%</strong></div>
+      <div class="kpi"><label>외국인 수급 (예시)</label><strong class="down">-1,240억</strong></div>
+      <div class="kpi"><label>롱/숏 비율 (예시)</label><strong class="flat">54 : 46</strong></div>
+    </div>
+    <svg viewBox="0 0 640 170" width="100%" role="img" aria-label="예시 방향 점수 추이 그래프" style="background:var(--primary);border:1px solid var(--border);border-radius:10px">
+      <g stroke="#1e293b"><line x1="0" y1="42" x2="640" y2="42"/><line x1="0" y1="85" x2="640" y2="85"/><line x1="0" y1="128" x2="640" y2="128"/></g>
+      <polyline points="10,128 90,112 170,120 250,88 330,96 410,64 490,72 570,44 630,36" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="630" cy="36" r="5" fill="#22c55e"/>
+      <text x="14" y="24" fill="#94a3b8" font-size="12" font-family="Fira Code">방향 점수 (예시)</text>
+    </svg>
+    <div class="filters" role="group" aria-label="신호 필터">
+      <button class="chip" data-filter="all" aria-pressed="true">전체</button>
+      <button class="chip" data-filter="up" aria-pressed="false">상승 신호</button>
+      <button class="chip" data-filter="down" aria-pressed="false">하락 신호</button>
+      <button class="chip" data-filter="flat" aria-pressed="false">중립</button>
+    </div>
+    <table>
+      <thead><tr><th>지표</th><th class="hide">출처</th><th class="num">값 (예시)</th><th>판정</th></tr></thead>
+      <tbody id="rows">
+        <tr data-dir="up"><td>코스피200 야간선물</td><td class="hide">공개 피드</td><td class="num up">+0.42%</td><td><span class="pill g">상승</span></td></tr>
+        <tr data-dir="down"><td>외국인 순매수</td><td class="hide">수급</td><td class="num down">-1,240억</td><td><span class="pill r">하락</span></td></tr>
+        <tr data-dir="up"><td>하이퍼리퀴드 롱 비중</td><td class="hide">파생</td><td class="num up">54%</td><td><span class="pill g">상승</span></td></tr>
+        <tr data-dir="flat"><td>X 분위기</td><td class="hide">소셜</td><td class="num flat">혼조</td><td><span class="pill a">중립</span></td></tr>
+        <tr data-dir="up"><td>미국 반도체 ETF</td><td class="hide">해외</td><td class="num up">+1.18%</td><td><span class="pill g">상승</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <aside class="card" aria-labelledby="tokens">
+    <h2 id="tokens">뽑힌 디자인 토큰</h2>
+    <p class="sub">색상 칸을 누르면 hex 값이 복사된다.</p>
+    <div class="swatches" id="swatches"></div>
+    <ul class="rules">
+      <li><b>스타일</b> Dark Mode (OLED) — 깊은 검정, 고대비</li>
+      <li><b>폰트</b> Fira Sans 본문 + Fira Code 숫자</li>
+      <li><b>전환</b> 150~300ms, 호버 상태 필수</li>
+      <li><b>터치</b> 버튼 최소 44×44px</li>
+      <li><b>대비</b> 본문 4.5:1 이상, 포커스 링 표시</li>
+      <li><b>금지</b> 이모지 아이콘, 라이트모드 기본값</li>
+    </ul>
+  </aside>
+</div>
+
+<section class="block" aria-labelledby="scrap">
+  <div class="sec-head"><span class="num-badge">Q1</span><h2 id="scrap">Scrapling은 어떻게 쓰는 거지?</h2></div>
+  <div class="answer"><strong>직접 실행할 필요 없다.</strong> 채팅에서 “이 페이지 긁어와”라고 말하면 내가 Scrapling으로 가져온다. 주소(URL)나 사이트 이름 + 뭘 뽑을지만 주면 된다.</div>
+  <div class="cols">
+    <div class="card">
+      <h2>이렇게 말하면 된다</h2>
+      <p class="sub">복사 버튼으로 문장을 가져가서 채팅에 붙여넣으면 된다.</p>
+      <div id="scrap-prompts"></div>
+    </div>
+    <div class="card">
+      <h2>되는 것 / 안 되는 것</h2>
+      <p class="sub">오늘 검증한 범위 기준이다.</p>
+      <ol class="steps">
+        <li><b>공개 웹페이지</b> — 뉴스 목록, 공지, 가격표, 순위 같은 표·리스트 추출 가능. 해커뉴스 첫 페이지로 검증 완료.</li>
+        <li><b>반복 수집</b> — “매일 아침 이 페이지 확인해줘”처럼 정기 확인과 묶을 수 있다.</li>
+        <li><b class="warn">로그인·유료벽 뒤</b> — 계정이 필요한 페이지는 긁을 수 없다.</li>
+        <li><b class="warn">브라우저 렌더링 페이지</b> — 자바스크립트로 늦게 뜨는 동적 페이지는 지금 네트워크에서 막혀 있어 HTTP 방식만 된다. 안 되면 다른 경로로 찾아온다.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="munger">
+  <div class="sec-head"><span class="num-badge">Q2</span><h2 id="munger">“멍거 관점으로 봐줘”는 기사 복붙해야 해?</h2></div>
+  <div class="answer"><strong>꼭 복붙할 필요는 없다.</strong> 세 가지 다 된다 — ① 기사 본문 복붙(가장 정확), ② 링크만 주기(내가 읽어온다), ③ 주제·결정만 말하기(예: “양자 ETF 갈아타는 습관, 멍거 관점으로 봐줘”). 재료가 구체적일수록 답이 날카로워진다.</div>
+  <div class="cols">
+    <div class="card">
+      <h2>이렇게 말하면 된다</h2>
+      <p class="sub">인물을 고르면 아래 문장 만들기에 반영된다.</p>
+      <div class="people" id="people"></div>
+      <div id="munger-prompts"></div>
+    </div>
+    <div class="card">
+      <h2>답은 이런 순서로 나온다</h2>
+      <p class="sub">멍거 증류본에 들어 있는 사고 도구 기준이다.</p>
+      <ol class="steps">
+        <li><b>거꾸로 보기</b> — “어떻게 하면 망하는가”부터 따진다.</li>
+        <li><b>인센티브 구조</b> — 누가 뭘 얻으려고 이렇게 행동하는지 본다.</li>
+        <li><b>능력권</b> — 내가 아는 범위 안의 일인지, 모르는 걸 아는 척하는지 가른다.</li>
+        <li><b>체크리스트</b> — 놓치기 쉬운 항목을 마지막에 점검한다.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="builder">
+  <div class="sec-head"><span class="num-badge">TRY</span><h2 id="builder">문장 만들어서 복사하기</h2></div>
+  <p class="lede" style="margin-top:8px">도구와 주제를 고르면 채팅에 그대로 붙여넣을 문장이 만들어진다.</p>
+  <div class="builder">
+    <div class="card">
+      <label class="fl" for="toolSel">도구</label>
+      <select id="toolSel">
+        <option value="scrap">Scrapling — 웹페이지 긁어오기</option>
+        <option value="munger">nuwa — 멍거 관점으로 보기</option>
+        <option value="uiux">UI/UX Pro Max — 디자인 시스템 뽑기</option>
+      </select>
+      <div style="height:14px"></div>
+      <label class="fl" for="topic">주소 · 주제 · 결정 (비워도 된다)</label>
+      <input type="text" id="topic" placeholder="예: 해커뉴스 첫 페이지 / 양자 ETF 갈아타기">
+    </div>
+    <div class="card">
+      <label class="fl">완성된 문장</label>
+      <div class="out" id="out" aria-live="polite"></div>
+      <button class="big-copy" id="bigCopy">문장 복사하기</button>
+    </div>
+  </div>
+</section>
+
+<footer>UI/UX Pro Max 디자인 시스템(market direction dashboard fintech dark, 밀도 8 · 모션 4)을 적용한 테스트 화면 · 2026-12-13</footer>
+</main>
+<div class="toast" id="toast" role="status">복사됐다</div>
+
+<script>
+var COLORS=[
+["Background","#020617"],["Card","#0E1223"],["Primary","#0F172A"],["Secondary","#1E293B"],
+["Accent","#22C55E"],["Foreground","#F8FAFC"],["Muted FG","#94A3B8"],["Border","#334155"],
+["Destructive","#EF4444"],["Muted","#1A1E2F"]];
+var sw=document.getElementById('swatches');
+COLORS.forEach(function(c){
+  var b=document.createElement('button');b.className='swatch';
+  b.innerHTML='<span class="sw" style="background:'+c[1]+'"></span><span><small>'+c[0]+'</small><span class="hex">'+c[1]+'</span></span>';
+  b.onclick=function(){copyText(c[1]);};
+  sw.appendChild(b);
+});
+function copyText(t){
+  function done(){var el=document.getElementById('toast');el.textContent='복사됐다: '+(t.length>34?t.slice(0,34)+'…':t);el.classList.add('show');setTimeout(function(){el.classList.remove('show')},1800);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+}
+function promptRow(text){
+  var d=document.createElement('div');d.className='prompt';
+  var p=document.createElement('p');p.textContent=text;
+  var b=document.createElement('button');b.className='copy';b.textContent='복사';
+  b.onclick=function(){copyText(text);};
+  d.appendChild(p);d.appendChild(b);return d;
+}
+["해커뉴스 첫 페이지 상위 10개 글 제목이랑 점수 긁어와줘",
+ "이 주소에서 가격표만 뽑아서 표로 정리해줘: (주소 붙여넣기)",
+ "이 공지 페이지 매일 아침 확인해서 새 글 올라오면 알려줘: (주소)"]
+.forEach(function(t){document.getElementById('scrap-prompts').appendChild(promptRow(t));});
+
+var PEOPLE=["멍거","머스크","파인만","잡스","나발","폴 그레이엄","탈레브","트럼프","카파시","수츠케버","MrBeast","장일밍","저스틴 선","장쉐펑"];
+var person="멍거";
+var peopleEl=document.getElementById('people');
+PEOPLE.forEach(function(name){
+  var b=document.createElement('button');b.className='chip';b.textContent=name;
+  b.setAttribute('aria-pressed',name===person?'true':'false');
+  b.onclick=function(){person=name;
+    Array.prototype.forEach.call(peopleEl.children,function(c){c.setAttribute('aria-pressed',c.textContent===name?'true':'false');});
+    renderMunger();renderOut();};
+  peopleEl.appendChild(b);
+});
+function renderMunger(){
+  var box=document.getElementById('munger-prompts');box.innerHTML='';
+  [person+" 관점으로 이 기사 봐줘: (기사 복붙 또는 링크)",
+   person+" 관점으로 봐줘 — 양자 ETF랑 반도체 ETF를 번갈아 갈아타는 내 방식, 어디가 위험해?",
+   "이 결정 "+person+"식으로 거꾸로 따져줘: (결정 내용)"]
+  .forEach(function(t){box.appendChild(promptRow(t));});
+}
+renderMunger();
+
+document.querySelectorAll('[data-filter]').forEach(function(btn){
+  btn.onclick=function(){
+    document.querySelectorAll('[data-filter]').forEach(function(b){b.setAttribute('aria-pressed','false');});
+    btn.setAttribute('aria-pressed','true');
+    var f=btn.getAttribute('data-filter');
+    document.querySelectorAll('#rows tr').forEach(function(r){
+      r.style.display=(f==='all'||r.getAttribute('data-dir')===f)?'':'none';
+    });
+  };
+});
+
+var toolSel=document.getElementById('toolSel'),topic=document.getElementById('topic'),out=document.getElementById('out');
+function renderOut(){
+  var t=topic.value.trim(),v=toolSel.value,s='';
+  if(v==='scrap')s='Scrapling으로 '+(t||'이 페이지')+' 긁어와서 핵심만 표로 정리해줘'+(t?'':' : (주소 붙여넣기)');
+  else if(v==='munger')s=person+' 관점으로 봐줘 — '+(t||'(기사 복붙, 링크, 또는 결정 내용을 적어줘)');
+  else s='UI/UX Pro Max로 '+(t||'장 방향성 대시보드')+' 디자인 시스템 뽑아서 스페이스로 만들어줘';
+  out.textContent=s;
+}
+toolSel.onchange=renderOut;topic.oninput=renderOut;renderOut();
+document.getElementById('bigCopy').onclick=function(){copyText(out.textContent);};
+</script>
+</body>
+</html>
